@@ -1,0 +1,29 @@
+{
+  "id": "localhost_20260316_191124",
+  "target": "http://localhost",
+  "target_host": "localhost",
+  "workspace_dir": "sessions/localhost_20260316_191124",
+  "started_at": "2026-03-16T19:11:24.693047041-03:00",
+  "updated_at": "2026-03-16T19:11:33.355221955-03:00",
+  "fingerprint": {
+    "technologies": null,
+    "open_ports": [
+      {
+        "port": 9050,
+        "proto": "tcp",
+        "service": "tor-socks",
+        "version": "Tor SOCKS proxy"
+      }
+    ],
+    "raw_whatweb": "ERROR Opening: http://localhost - Connection refused - connect(2) for \"::1\" port 80\n",
+    "raw_nmap": "Starting Nmap 7.98 ( https://nmap.org ) at 2026-03-16 19:11 -0300\nNmap scan report for localhost (127.0.0.1)\nHost is up (0.0000040s latency).\nOther addresses for localhost (not scanned): ::1\nNot shown: 999 closed tcp ports (reset)\nPORT     STATE SERVICE   VERSION\n9050/tcp open  tor-socks Tor SOCKS proxy\n\nService detection performed. Please report any incorrect results at https://nmap.org/submit/ .\nNmap done: 1 IP address (1 host up) scanned in 6.37 seconds\n",
+    "scanned_at": "2026-03-16T19:11:24.693061982-03:00"
+  },
+  "osint": {
+    "subdomains": null,
+    "wayback_urls": null,
+    "scanned_at": "2026-03-16T19:11:33.355042307-03:00"
+  },
+  "probe_count": 0,
+  "llm_call_count": 0
+}

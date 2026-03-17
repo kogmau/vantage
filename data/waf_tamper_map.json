@@ -1,0 +1,9 @@
+{
+  "cloudflare":     "between,randomcase,space2comment",
+  "akamai":         "between,randomcase,charencode",
+  "aws_cloudfront": "between,randomcase",
+  "imperva":        "between,randomcase,space2comment,chardoubleencode",
+  "sucuri":         "between,randomcase",
+  "f5_bigip":       "between,randomcase,space2dash",
+  "waf_generic":    "between,randomcase"
+}

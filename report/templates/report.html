@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VANTAGE Security Report — {{.Target}}</title>
+<style>
+  :root {
+    --bg: #0d1117; --surface: #161b22; --border: #30363d;
+    --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff;
+    --red: #f85149; --orange: #d29922; --green: #3fb950; --blue: #58a6ff;
+    --hot: #f85149; --warm: #d29922; --cold: #58a6ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.6; }
+  header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 2rem 3rem; }
+  header h1 { font-size: 1.6rem; font-weight: 700; color: var(--accent); letter-spacing: 0.05em; }
+  header p { color: var(--muted); font-size: 0.9rem; margin-top: 0.25rem; }
+  main { max-width: 1100px; margin: 0 auto; padding: 2rem 3rem; }
+  h2 { font-size: 1.15rem; font-weight: 600; color: var(--accent); border-bottom: 1px solid var(--border);
+       padding-bottom: 0.4rem; margin: 2.5rem 0 1rem; }
+  .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+  .meta-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; }
+  .meta-card .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .meta-card .value { font-size: 1.4rem; font-weight: 700; margin-top: 0.2rem; }
+  .risk-critical { color: var(--red); }
+  .risk-high     { color: #ff7b72; }
+  .risk-medium   { color: var(--orange); }
+  .risk-low      { color: var(--green); }
+  .risk-info     { color: var(--blue); }
+  /* Executive summary */
+  .summary-box { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+                 border-radius: 6px; padding: 1.2rem 1.5rem; white-space: pre-wrap; line-height: 1.7; }
+  /* Findings table */
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  thead { background: var(--surface); }
+  th { padding: 0.6rem 0.8rem; text-align: left; color: var(--muted); font-weight: 600;
+       font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 1px solid var(--border); }
+  td { padding: 0.7rem 0.8rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:hover td { background: rgba(88,166,255,0.04); }
+  .badge { display: inline-block; padding: 0.15rem 0.55rem; border-radius: 12px; font-size: 0.78rem; font-weight: 600; }
+  .badge-confirmed { background: rgba(63,185,80,0.15); color: var(--green); }
+  .badge-unconfirmed { background: rgba(139,148,158,0.15); color: var(--muted); }
+  .cvss-chip { font-weight: 700; }
+  .evidence { font-family: 'Consolas', monospace; font-size: 0.8rem; color: var(--muted);
+              max-width: 380px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* Attack chain */
+  .chain-graph { background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+                 padding: 1.2rem 1.5rem; font-family: 'Consolas', monospace; font-size: 0.85rem;
+                 white-space: pre; overflow-x: auto; color: var(--text); }
+  /* Hypotheses */
+  .hyp-list { display: grid; gap: 0.5rem; }
+  .hyp-row { display: flex; align-items: baseline; gap: 0.75rem; background: var(--surface);
+             border: 1px solid var(--border); border-radius: 5px; padding: 0.6rem 0.9rem; }
+  .fvo-label { font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 4px; flex-shrink: 0; }
+  .fvo-hot  { background: rgba(248,81,73,0.15);  color: var(--hot); }
+  .fvo-warm { background: rgba(210,153,34,0.15); color: var(--warm); }
+  .fvo-cold { background: rgba(88,166,255,0.12); color: var(--cold); }
+  .hyp-type { font-weight: 600; flex-shrink: 0; min-width: 200px; }
+  .hyp-ep   { color: var(--muted); font-family: monospace; font-size: 0.82rem; overflow: hidden;
+              text-overflow: ellipsis; white-space: nowrap; }
+  .probed-mark { color: var(--green); margin-left: auto; flex-shrink: 0; }
+  footer { border-top: 1px solid var(--border); padding: 1.5rem 3rem; color: var(--muted);
+           font-size: 0.8rem; text-align: center; margin-top: 3rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>⚡ VANTAGE Security Report</h1>
+  <p>Target: <strong>{{.Target}}</strong> &nbsp;|&nbsp; Generated: {{.GeneratedAt}} &nbsp;|&nbsp; Session: {{.SessionID}}</p>
+</header>
+
+<main>
+
+<!-- ── Metrics ──────────────────────────────────────────────────────────────── -->
+<h2>Overview</h2>
+<div class="meta-grid">
+  <div class="meta-card">
+    <div class="label">Risk Level</div>
+    <div class="value {{.RiskClass}}">{{.RiskLevel}}</div>
+  </div>
+  <div class="meta-card">
+    <div class="label">Confirmed Findings</div>
+    <div class="value">{{.ConfirmedCount}}</div>
+  </div>
+  <div class="meta-card">
+    <div class="label">Hypotheses Probed</div>
+    <div class="value">{{.ProbedCount}} / {{.TotalHyps}}</div>
+  </div>
+  <div class="meta-card">
+    <div class="label">Max CVSS</div>
+    <div class="value {{.MaxCVSSClass}}">{{.MaxCVSSStr}}</div>
+  </div>
+  <div class="meta-card">
+    <div class="label">LLM Iterations</div>
+    <div class="value">{{.LLMCalls}}</div>
+  </div>
+  <div class="meta-card">
+    <div class="label">WAF / CDN</div>
+    <div class="value" style="font-size:1rem;">{{.WAFInfo}}</div>
+  </div>
+</div>
+
+<!-- ── Executive Summary ────────────────────────────────────────────────────── -->
+{{if .ExecutiveSummary}}
+<h2>Executive Summary</h2>
+<div class="summary-box">{{.ExecutiveSummary}}</div>
+{{end}}
+
+<!-- ── Confirmed Findings ───────────────────────────────────────────────────── -->
+<h2>Confirmed Findings ({{.ConfirmedCount}})</h2>
+{{if .Findings}}
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>CVSS</th>
+      <th>Type</th>
+      <th>Endpoint</th>
+      <th>Evidence</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+  {{range $i, $f := .Findings}}
+    <tr>
+      <td>{{inc $i}}</td>
+      <td><span class="cvss-chip {{cvssClass $f.CVSS}}">{{printf "%.1f" $f.CVSS}}</span></td>
+      <td>{{$f.Type}}</td>
+      <td style="font-family:monospace;font-size:0.82rem;">{{truncURL $f.Endpoint 60}}</td>
+      <td><span class="evidence" title="{{$f.Evidence}}">{{truncate $f.Evidence 80}}</span></td>
+      <td>
+        {{if $f.Confirmed}}<span class="badge badge-confirmed">confirmed</span>
+        {{else}}<span class="badge badge-unconfirmed">unconfirmed</span>{{end}}
+      </td>
+    </tr>
+  {{end}}
+  </tbody>
+</table>
+{{else}}
+<p style="color:var(--muted);">No confirmed findings.</p>
+{{end}}
+
+<!-- ── Attack Chain ─────────────────────────────────────────────────────────── -->
+{{if .AttackChainASCII}}
+<h2>Attack Chain</h2>
+<div class="chain-graph">{{.AttackChainASCII}}</div>
+{{end}}
+
+<!-- ── All Hypotheses ───────────────────────────────────────────────────────── -->
+<h2>Hypotheses ({{.TotalHyps}})</h2>
+{{if .Hypotheses}}
+<div class="hyp-list">
+  {{range .Hypotheses}}
+  <div class="hyp-row">
+    <span class="fvo-label {{fvoClass .FVO}}">{{fvoLabel .FVO}} {{printf "%.1f" .FVO}}</span>
+    <span class="hyp-type">{{.Type}}</span>
+    <span class="hyp-ep">{{truncURL .Endpoint 70}}</span>
+    {{if .Probed}}<span class="probed-mark">✓</span>{{end}}
+  </div>
+  {{end}}
+</div>
+{{end}}
+
+<!-- ── Infrastructure ───────────────────────────────────────────────────────── -->
+{{if .InfraDetail}}
+<h2>Infrastructure Profile</h2>
+<div class="chain-graph">{{.InfraDetail}}</div>
+{{end}}
+
+</main>
+<footer>
+  Generated by VANTAGE v0.7 — AUTHORIZED USE ONLY — Obtain written permission before scanning any target.
+</footer>
+</body>
+</html>

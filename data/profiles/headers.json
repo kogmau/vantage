@@ -1,0 +1,15 @@
+{
+  "expected": [],
+  "anomalous": [
+    "re:cf_chl_opt",
+    "re:just a moment",
+    "re:blocked by",
+    "re:_incapsula_resource"
+  ],
+  "fatal": [
+    "connection refused",
+    "no route to host",
+    "network is unreachable",
+    "name or service not known"
+  ]
+}

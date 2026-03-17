@@ -1,0 +1,7 @@
+vantage
+dist/
+sessions/
+output/
+*.db
+*.log
+.claude/

@@ -1,0 +1,50 @@
+{
+  "cloudflare": {
+    "response_headers": ["cf-ray", "cf-cache-status", "cf-request-id", "cf-connecting-ip", "cf-mitigated"],
+    "server_values": ["cloudflare"],
+    "via_patterns": [],
+    "cookie_patterns": ["__cfduid", "__cf_bm", "cf_clearance"],
+    "body_patterns": ["cf_chl_opt", "__cf_chl_opt", "cf-browser-verification", "Cloudflare Ray ID"],
+    "js_challenge_patterns": ["cf_chl_opt", "jschl_vc", "cf-browser-verification", "ray_id", "turnstile"]
+  },
+  "akamai": {
+    "response_headers": ["x-akamai-transformed", "akamai-origin-hop", "x-akamai-request-id", "x-check-cacheable"],
+    "server_values": ["akamaighost"],
+    "via_patterns": [],
+    "cookie_patterns": ["ak_bmsc", "bm_sz", "akavpau"],
+    "body_patterns": ["ak_bmsc", "akamaiDoSD"],
+    "js_challenge_patterns": ["ak_bmsc", "akamaiDoSD", "_abck"]
+  },
+  "aws_cloudfront": {
+    "response_headers": ["x-amz-cf-id", "x-amz-cf-pop"],
+    "server_values": [],
+    "via_patterns": ["cloudfront"],
+    "cookie_patterns": [],
+    "body_patterns": [],
+    "js_challenge_patterns": []
+  },
+  "imperva": {
+    "response_headers": ["x-iinfo", "x-cdn"],
+    "server_values": ["incapsula"],
+    "via_patterns": [],
+    "cookie_patterns": ["incap_ses_", "visid_incap_"],
+    "body_patterns": ["incapsula", "_Incapsula_Resource", "/_Incapsula_Resource"],
+    "js_challenge_patterns": ["_Incapsula_Resource", "incapsula.com/acl/rl.gif"]
+  },
+  "sucuri": {
+    "response_headers": ["x-sucuri-id", "x-sucuri-cache"],
+    "server_values": ["sucuri"],
+    "via_patterns": [],
+    "cookie_patterns": [],
+    "body_patterns": ["sucuri.net", "sucuri_cloudproxy"],
+    "js_challenge_patterns": ["sucuri.net/cloudproxy"]
+  },
+  "f5_bigip": {
+    "response_headers": ["x-wa-info"],
+    "server_values": ["bigip"],
+    "via_patterns": [],
+    "cookie_patterns": ["BIGipServer", "TS01"],
+    "body_patterns": [],
+    "js_challenge_patterns": []
+  }
+}

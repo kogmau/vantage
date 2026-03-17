@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(go mod init github.com/user/vantage)",
+      "Bash(apt-cache policy golang-go 2>/dev/null | head -5)",
+      "Bash(sudo apt-get install -y golang-go 2>&1 | tail -5)",
+      "Bash(sudo -S apt-get install -y golang-go 2>&1 | tail -10)",
+      "Bash(go build ./... 2>&1)",
+      "Bash(go build ./... && go vet ./... 2>&1)",
+      "Bash(go build ./... 2>&1 && echo \"BUILD OK\")",
+      "Bash(go vet ./... 2>&1)",
+      "Bash(go build ./... && go vet ./... 2>&1 && echo \"ALL CLEAN\")",
+      "Bash(go build ./core/... 2>&1)",
+      "Bash(go build ./report/... 2>&1)",
+      "Bash(go build -o vantage . && echo \"binary OK\" 2>&1)",
+      "Bash(go build ./probes/... 2>&1)",
+      "Bash(go get modernc.org/sqlite@latest 2>&1 | tail -5)",
+      "Bash(go build ./... && go vet ./... && echo \"BUILD OK\" && find . -name \"*_test.go\" | head -10)",
+      "Bash(go test ./llm/... 2>&1)",
+      "Bash(go test ./core/... 2>&1)",
+      "Bash(go test ./probes/... 2>&1)",
+      "Bash(go build ./... && go vet ./... && go test ./... 2>&1)",
+      "Bash(git init && git add -A && git status 2>&1 | head -30)",
+      "Bash(git add .gitignore && git rm --cached vantage 2>/dev/null; git rm --cached -r sessions/ output/ 2>/dev/null; git status --short 2>&1 | head -40)",
+      "Bash(git rm --cached .claude/settings.local.json 2>/dev/null; git status --short 2>&1 | wc -l)",
+      "Bash(git init && git branch -m main && git add -A && git status --short 2>&1 | head -20)"
+    ]
+  }
+}
